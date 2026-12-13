@@ -98,6 +98,7 @@ h1 span { color: var(--gold-light); }
 .progress-track { height: 3px; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,.08); }
 .progress-track span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--gold); transition: width .3s ease; }
 .quiz-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: 20px; margin-top: 22px; align-items: stretch; }
+.listening-column { display: flex; min-width: 0; flex-direction: column; gap: 18px; }
 .listening-card, .answer-card { min-width: 0; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); }
 .listening-card { padding: 20px; }
 .card-topline { display: flex; align-items: center; gap: 9px; color: #9eacc1; letter-spacing: 1.2px; }
@@ -148,6 +149,21 @@ fieldset legend { margin-bottom: 11px; color: #edf0f5; font-size: 12px; font-wei
 .feedback-box { margin-top: 13px; padding: 10px 12px; border: 1px solid rgba(52,211,153,.23); border-radius: 8px; background: rgba(52,211,153,.06); color: #b9e9d7; font-size: 10px; line-height: 1.6; }
 .feedback-box.has-miss { border-color: rgba(251,113,133,.25); background: rgba(251,113,133,.055); color: #f4c2ca; }
 .feedback-box strong { color: #fff; }
+.study-notes { padding: 17px; border: 1px solid rgba(245,158,11,.25); border-radius: 11px; background: linear-gradient(145deg, rgba(28,41,63,.9), rgba(17,26,43,.96)); }
+.study-notes-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 13px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.study-notes-header h3 { margin: 6px 0 0; color: #f4f6fb; font-family: "Playfair Display", Georgia, serif; font-size: 18px; font-weight: 500; line-height: 1.35; }
+.study-note-tabs { display: flex; flex: 0 0 auto; gap: 4px; padding: 3px; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; background: rgba(0,0,0,.18); }
+.study-note-tab { min-height: 29px; padding: 0 9px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #aab6c9; font-size: 10px; font-weight: 600; cursor: pointer; }
+.study-note-tab:hover { color: #fff; }
+.study-note-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.study-note-tab.is-active { border-color: rgba(245,158,11,.36); background: rgba(245,158,11,.13); color: var(--gold-light); }
+.study-note-content { display: grid; gap: 13px; padding-top: 14px; }
+.study-note-section h4 { margin: 0 0 7px; color: #f3c66e; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.study-note-values { display: grid; gap: 8px; }
+.study-note-content.is-both .study-note-values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.study-note-value { min-width: 0; padding: 10px 11px; border: 1px solid rgba(255,255,255,.065); border-radius: 7px; background: rgba(255,255,255,.025); }
+.study-note-language { display: block; margin-bottom: 5px; color: #9cabc0; font-size: 9px; font-weight: 700; letter-spacing: .7px; }
+.study-note-value p { margin: 0; color: #dce4ef; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
 .submit-button { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: space-between; margin-top: auto; padding: 0 15px; border: 0; border-radius: 8px; background: var(--gold); color: #211a0d; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .2s, opacity .2s; }
 .answer-card .submit-button { margin-top: 18px; }
 .submit-button:hover:not(:disabled) { background: var(--gold-light); }
@@ -231,6 +247,7 @@ tbody td:last-child { white-space: nowrap; }
   .listening-card { display: block; padding: 16px; }.video-stage { width: 320px; max-width: 100%; height: auto; aspect-ratio: 16 / 9; margin-top: 15px; }
   .audio-controls { gap: 8px; }.control-button { width: 32px; height: 32px; }.primary-control { width: 37px; height: 37px; }
   .answer-card { padding: 18px; }
+  .study-notes { padding: 14px; }.study-notes-header { align-items: flex-start; flex-direction: column; }.study-note-content.is-both .study-note-values { grid-template-columns: 1fr; }
   .results-heading h2 { font-size: 34px; }.results-summary { gap: 19px; padding: 19px 12px; margin: 24px auto 36px; }
   .result-score { min-width: 95px; }.result-score strong { font-size: 34px; }.result-score > span { font-size: 8px; }.result-percent { min-width: 90px; }.result-percent strong { font-size: 23px; }.result-stats { font-size: 9px; }
   .breakdown-heading h3 { font-size: 21px; }

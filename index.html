@@ -73,28 +73,44 @@
         <div class="progress-track" aria-label="Quiz progress"><span id="quiz-progress"></span></div>
 
         <div class="quiz-grid">
-          <section class="listening-card" aria-label="Audio player">
-            <div class="card-topline"><span class="live-indicator"></span><span id="listening-label">MYSTERY TRACK</span><span class="audio-only-tag">AUDIO ONLY</span></div>
-            <div class="video-stage" id="video-stage">
-              <div id="youtube-player" title="Mystery track audio"></div>
-              <div class="mystery-overlay" id="mystery-overlay">
-                <span class="mystery-symbol" aria-hidden="true">♪</span>
-                <span class="mystery-title">Mystery Track</span>
-                <span class="mystery-caption">Listen closely. The answer is in the music.</span>
+          <div class="listening-column">
+            <section class="listening-card" aria-label="Audio player">
+              <div class="card-topline"><span class="live-indicator"></span><span id="listening-label">MYSTERY TRACK</span><span class="audio-only-tag">AUDIO ONLY</span></div>
+              <div class="video-stage" id="video-stage">
+                <div id="youtube-player" title="Mystery track audio"></div>
+                <div class="mystery-overlay" id="mystery-overlay">
+                  <span class="mystery-symbol" aria-hidden="true">♪</span>
+                  <span class="mystery-title">Mystery Track</span>
+                  <span class="mystery-caption">Listen closely. The answer is in the music.</span>
+                </div>
               </div>
-            </div>
-            <div class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>NOW PLAYING</span></div>
-            <div class="audio-controls">
-              <button class="control-button primary-control" id="play-button" type="button" aria-label="Play audio"><span id="play-icon" aria-hidden="true">▶</span></button>
-              <button class="control-button" id="restart-button" type="button" aria-label="Restart from 0:00">↺</button>
-              <div class="timeline">
-                <input id="audio-progress" type="range" min="0" max="180" value="0" step="1" aria-label="Audio excerpt position">
-                <div class="time-labels"><span id="current-time">00:00</span><span id="duration-time">03:00</span></div>
+              <div class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>NOW PLAYING</span></div>
+              <div class="audio-controls">
+                <button class="control-button primary-control" id="play-button" type="button" aria-label="Play audio"><span id="play-icon" aria-hidden="true">▶</span></button>
+                <button class="control-button" id="restart-button" type="button" aria-label="Restart from 0:00">↺</button>
+                <div class="timeline">
+                  <input id="audio-progress" type="range" min="0" max="180" value="0" step="1" aria-label="Audio excerpt position">
+                  <div class="time-labels"><span id="current-time">00:00</span><span id="duration-time">03:00</span></div>
+                </div>
+                <button class="skip-button" id="skip-button" type="button">+15s</button>
               </div>
-              <button class="skip-button" id="skip-button" type="button">+15s</button>
-            </div>
-            <p class="player-hint" id="player-hint">Audio is limited to the first three minutes.</p>
-          </section>
+              <p class="player-hint" id="player-hint">Audio is limited to the first three minutes.</p>
+            </section>
+            <section class="study-notes" id="study-notes" aria-labelledby="study-note-title" hidden>
+              <div class="study-notes-header">
+                <div>
+                  <span class="step-label">EXAM STUDY NOTES</span>
+                  <h3 id="study-note-title"></h3>
+                </div>
+                <div class="study-note-tabs" role="tablist" aria-label="Study note language">
+                  <button class="study-note-tab is-active" type="button" role="tab" aria-selected="true" aria-label="Azerbaijani notes" data-language="az">AZ</button>
+                  <button class="study-note-tab" type="button" role="tab" aria-selected="false" aria-label="Russian notes" data-language="ru">RU</button>
+                  <button class="study-note-tab" type="button" role="tab" aria-selected="false" aria-label="Both languages" data-language="both">Both</button>
+                </div>
+              </div>
+              <div class="study-note-content" id="study-note-content"></div>
+            </section>
+          </div>
 
           <section class="answer-card">
             <div class="answer-intro">
