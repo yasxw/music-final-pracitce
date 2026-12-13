@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Prepare for your Azerbaijani classical music exam with an audio-recognition quiz.">
+  <title>Azerbaijani Classical Music Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Azerbaijani Classical Music Quiz home">
+        <span class="brand-mark" aria-hidden="true">♪</span>
+        <span class="brand-name">Azerbaijani <span>Classical Music</span></span>
+      </a>
+      <div class="header-note"><span class="status-dot"></span> LISTEN · IDENTIFY · LEARN</div>
+    </header>
+
+    <main>
+      <section id="home-screen" class="screen home-screen">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR LISTENING ROOM</div>
+          <h1>Hear the music.<br><span>Know the story.</span></h1>
+          <p class="hero-description">Sharpen your ear for the composers and masterpieces of Azerbaijan. Listen closely, trust your instincts, and get exam-ready.</p>
+          <div class="hero-meta">
+            <div class="meta-item"><span class="meta-icon">♫</span><span><strong>25</strong><small>iconic tracks</small></span></div>
+            <span class="meta-divider"></span>
+            <div class="meta-item"><span class="meta-icon">◷</span><span><strong>3 min</strong><small>per listening</small></span></div>
+            <span class="meta-divider"></span>
+            <div class="meta-item"><span class="meta-icon">✦</span><span><strong>2 pts</strong><small>per answer</small></span></div>
+          </div>
+        </div>
+
+        <div class="mode-panel">
+          <div class="panel-heading">
+            <span class="panel-kicker">CHOOSE YOUR SESSION</span>
+            <span class="panel-icon" aria-hidden="true">♬</span>
+          </div>
+          <button class="mode-card" id="quick-start" type="button">
+            <span class="mode-number">01</span>
+            <span class="mode-copy"><strong>Quick Practice</strong><small>10 random tracks · about 10 minutes</small></span>
+            <span class="mode-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="mode-card" id="exam-start" type="button">
+            <span class="mode-number">02</span>
+            <span class="mode-copy"><strong>Full Exam</strong><small>All 25 tracks · the complete challenge</small></span>
+            <span class="mode-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">◉</span> Your answers stay on this device.</p>
+        </div>
+        <div class="hero-decoration" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </section>
+
+      <section id="quiz-screen" class="screen quiz-screen" hidden>
+        <div class="quiz-topbar">
+          <button class="text-button" id="quit-quiz" type="button"><span aria-hidden="true">←</span> Exit session</button>
+          <div class="session-label" id="session-label">QUICK PRACTICE</div>
+          <div class="score-pill"><span>Score</span><strong id="score-value">0</strong></div>
+        </div>
+
+        <div class="quiz-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> LISTENING CHALLENGE</div>
+            <h2>Which piece is this?</h2>
+          </div>
+          <div class="question-count"><strong id="question-number">01</strong><span> / <span id="question-total">10</span></span></div>
+        </div>
+        <div class="progress-track" aria-label="Quiz progress"><span id="quiz-progress"></span></div>
+
+        <div class="quiz-grid">
+          <section class="listening-card" aria-label="Audio player">
+            <div class="card-topline"><span class="live-indicator"></span><span id="listening-label">MYSTERY TRACK</span><span class="audio-only-tag">AUDIO ONLY</span></div>
+            <div class="video-stage" id="video-stage">
+              <div id="youtube-player" title="Mystery track audio"></div>
+              <div class="mystery-overlay" id="mystery-overlay">
+                <span class="mystery-symbol" aria-hidden="true">♪</span>
+                <span class="mystery-title">Mystery Track</span>
+                <span class="mystery-caption">Listen closely. The answer is in the music.</span>
+              </div>
+            </div>
+            <div class="equalizer" id="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>NOW PLAYING</span></div>
+            <div class="audio-controls">
+              <button class="control-button primary-control" id="play-button" type="button" aria-label="Play audio"><span id="play-icon" aria-hidden="true">▶</span></button>
+              <button class="control-button" id="restart-button" type="button" aria-label="Restart from 0:00">↺</button>
+              <div class="timeline">
+                <input id="audio-progress" type="range" min="0" max="180" value="0" step="1" aria-label="Audio position">
+                <div class="time-labels"><span id="current-time">00:00</span><span>03:00</span></div>
+              </div>
+              <button class="skip-button" id="skip-button" type="button">+15s</button>
+            </div>
+            <p class="player-hint" id="player-hint">Audio is limited to the first three minutes.</p>
+          </section>
+
+          <section class="answer-card">
+            <div class="answer-intro">
+              <span class="step-label">YOUR ANSWER</span>
+              <p>Choose the composer and the piece you hear.</p>
+            </div>
+            <fieldset class="composer-field" id="composer-field">
+              <legend><span class="question-index">01</span> Who composed this piece?</legend>
+              <select id="composer-select" aria-label="Choose a composer">
+                <option value="">Select a composer</option>
+              </select>
+            </fieldset>
+            <fieldset class="title-field" id="title-field">
+              <legend><span class="question-index">02</span> Identify the piece</legend>
+              <div class="title-options" id="title-options"></div>
+            </fieldset>
+            <div class="feedback-box" id="feedback-box" role="status" aria-live="polite" hidden></div>
+            <button class="submit-button" id="submit-answer" type="button" disabled>Submit answer <span aria-hidden="true">→</span></button>
+            <button class="submit-button next-button" id="next-question" type="button" hidden>Next question <span aria-hidden="true">→</span></button>
+          </section>
+        </div>
+      </section>
+
+      <section id="results-screen" class="screen results-screen" hidden>
+        <div class="results-heading">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SESSION COMPLETE</div>
+          <h2 id="results-title">Beautifully done.</h2>
+          <p id="results-message">Every listen brings you closer.</p>
+        </div>
+        <div class="results-summary">
+          <div class="result-score"><span>YOUR SCORE</span><strong id="final-score">0</strong><small id="score-out-of">out of 20 points</small></div>
+          <div class="result-divider"></div>
+          <div class="result-percent"><strong id="final-percent">0%</strong><span>overall accuracy</span></div>
+          <div class="result-stats"><span><i class="stat-dot correct-dot"></i><b id="correct-count">0</b> correct</span><span><i class="stat-dot missed-dot"></i><b id="missed-count">0</b> to review</span></div>
+        </div>
+        <div class="breakdown-heading"><div><span class="step-label">YOUR LISTENING RECAP</span><h3>Answer breakdown</h3></div><span id="breakdown-count" class="breakdown-count">0 tracks</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>TRACK</th><th>YOUR ANSWER</th><th>CORRECT ANSWER</th><th>RESULT</th></tr></thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+        <div class="results-actions">
+          <button class="secondary-button" id="review-mistakes" type="button" hidden><span aria-hidden="true">↻</span> Review mistakes only</button>
+          <button class="submit-button restart-button" id="restart-quiz" type="button">Start a new session <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>AZERBAIJANI CLASSICAL MUSIC QUIZ</span><span>MADE FOR THE LOVE OF LISTENING <b>✦</b></span></footer>
+  </div>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
+</html>
