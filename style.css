@@ -218,6 +218,8 @@ tbody td:last-child { white-space: nowrap; }
 .secondary-button:hover { background: rgba(245,158,11,.13); }
 .site-footer { display: flex; min-height: 62px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(255,255,255,.07); color: #69778d; font-size: 8px; letter-spacing: .7px; }
 .site-footer b { margin-left: 5px; color: var(--gold); }
+.footer-credit { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 9px; }
+.visitor-counter { padding: 5px 9px; border: 1px solid rgba(245,158,11,.2); border-radius: 999px; background: rgba(245,158,11,.055); color: #b7a680; font-size: 8px; font-weight: 600; letter-spacing: .2px; white-space: nowrap; }
 
 @media (min-width: 1400px) { .home-screen { min-height: 700px; } }
 @media (max-width: 800px) {
@@ -258,4 +260,6 @@ tbody td:last-child { white-space: nowrap; }
   thead th, tbody td { padding: 11px 9px; }thead th { font-size: 8px; letter-spacing: .5px; }tbody td { font-size: 9px; }
   .results-actions { flex-direction: column-reverse; }.results-actions .submit-button, .secondary-button { width: 100%; justify-content: space-between; text-align: left; }
   .site-footer { flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; padding: 13px 0; font-size: 7px; letter-spacing: .7px; }
+  .footer-credit { justify-content: flex-start; gap: 7px; }
+  .visitor-counter { font-size: 7px; }
 }

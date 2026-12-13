@@ -647,3 +647,22 @@ document.querySelector("#restart-quiz").addEventListener("click", () => {
   stopAudioPlayback();
   setScreen("home");
 });
+
+async function updateVisitorCounter() {
+  const badge = document.querySelector("#visitor-counter");
+  try {
+    const response = await fetch("https://countapi.mileshilliard.com/api/v1/hit/yasxw-music-quiz-visits");
+    if (!response.ok) return;
+
+    const result = await response.json();
+    const count = Number(result.value);
+    if (!Number.isSafeInteger(count) || count < 0) return;
+
+    badge.textContent = `👁 Total Visits: ${count.toLocaleString()}`;
+    badge.hidden = false;
+  } catch {
+    badge.hidden = true;
+  }
+}
+
+updateVisitorCounter();
