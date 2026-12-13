@@ -269,6 +269,21 @@ function setScreen(screen) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function stopAudioPlayback() {
+  if (player && typeof player.pauseVideo === "function") {
+    player.pauseVideo();
+  }
+  pendingPlay = false;
+  playing = false;
+  if (playbackTimer !== null) {
+    window.clearInterval(playbackTimer);
+    playbackTimer = null;
+  }
+  document.querySelector("#play-icon").textContent = "▶";
+  document.querySelector("#play-button").setAttribute("aria-label", "Play audio");
+  document.querySelector("#equalizer").classList.remove("playing");
+}
+
 function onYouTubeIframeAPIReady() {
   player = new YT.Player("youtube-player", {
     width: "320",
@@ -301,7 +316,7 @@ function onPlayerReady() {
     pendingPlay = false;
     player.playVideo();
   }
-  startPlaybackTimer();
+  if (!quizScreen.hidden) startPlaybackTimer();
 }
 
 function fitPlayerToStage() {
@@ -380,6 +395,7 @@ function filterOptions(select, searchTerm) {
 }
 
 function startSession(mode, missedOnly) {
+  stopAudioPlayback();
   reviewMode = missedOnly;
   sessionMode = mode;
   const source = missedOnly
@@ -391,6 +407,7 @@ function startSession(mode, missedOnly) {
   document.querySelector("#session-label").textContent = missedOnly ? "MISTAKES REVIEW" : mode === "exam" ? "FULL EXAM" : "QUICK PRACTICE";
   setScreen("quiz");
   renderQuestion();
+  if (playerReady) startPlaybackTimer();
 }
 
 function renderQuestion() {
@@ -519,6 +536,7 @@ function escapeHTML(value) {
 }
 
 function renderResults() {
+  stopAudioPlayback();
   setScreen("results");
   const totalPoints = sessionResults.reduce((total, result) => total + result.points, 0);
   const maxPoints = sessionResults.length * 2;
@@ -599,8 +617,7 @@ nextButton.addEventListener("click", () => {
 document.querySelector("#quick-start").addEventListener("click", () => startSession("quick", false));
 document.querySelector("#exam-start").addEventListener("click", () => startSession("exam", false));
 document.querySelector("#quit-quiz").addEventListener("click", () => {
-  if (playerReady) player.pauseVideo();
-  pendingPlay = false;
+  stopAudioPlayback();
   setScreen("home");
 });
 document.querySelector("#play-button").addEventListener("click", togglePlayback);
@@ -626,4 +643,7 @@ if ("ResizeObserver" in window) {
   window.addEventListener("resize", fitPlayerToStage);
 }
 document.querySelector("#review-mistakes").addEventListener("click", () => startSession(sessionMode, true));
-document.querySelector("#restart-quiz").addEventListener("click", () => setScreen("home"));
+document.querySelector("#restart-quiz").addEventListener("click", () => {
+  stopAudioPlayback();
+  setScreen("home");
+});
