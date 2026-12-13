@@ -18,7 +18,7 @@
         <span class="brand-mark" aria-hidden="true">♪</span>
         <span class="brand-name">Azerbaijani <span>Classical Music</span></span>
       </a>
-      <div class="header-note"><span class="status-dot"></span> LISTEN · IDENTIFY · LEARN</div>
+      <div class="header-note"><span class="status-dot"></span><span>Created by Yasmin Gurbanova • CRN 10842</span></div>
     </header>
 
     <main>
@@ -88,8 +88,8 @@
               <button class="control-button primary-control" id="play-button" type="button" aria-label="Play audio"><span id="play-icon" aria-hidden="true">▶</span></button>
               <button class="control-button" id="restart-button" type="button" aria-label="Restart from 0:00">↺</button>
               <div class="timeline">
-                <input id="audio-progress" type="range" min="0" max="180" value="0" step="1" aria-label="Audio position">
-                <div class="time-labels"><span id="current-time">00:00</span><span>03:00</span></div>
+                <input id="audio-progress" type="range" min="0" max="180" value="0" step="1" aria-label="Audio excerpt position">
+                <div class="time-labels"><span id="current-time">00:00</span><span id="duration-time">03:00</span></div>
               </div>
               <button class="skip-button" id="skip-button" type="button">+15s</button>
             </div>
@@ -103,13 +103,15 @@
             </div>
             <fieldset class="composer-field" id="composer-field">
               <legend><span class="question-index">01</span> Who composed this piece?</legend>
-              <select id="composer-select" aria-label="Choose a composer">
-                <option value="">Select a composer</option>
-              </select>
+              <label class="sr-only" for="composer-search">Search composers</label>
+              <input class="answer-search" id="composer-search" type="search" placeholder="Search composers…" autocomplete="off">
+              <select class="answer-select" id="composer-select" aria-label="Choose a composer" size="5"></select>
             </fieldset>
             <fieldset class="title-field" id="title-field">
               <legend><span class="question-index">02</span> Identify the piece</legend>
-              <div class="title-options" id="title-options"></div>
+              <label class="sr-only" for="title-search">Search piece titles</label>
+              <input class="answer-search" id="title-search" type="search" placeholder="Search all 25 piece titles…" autocomplete="off">
+              <select class="answer-select" id="title-select" aria-label="Choose a piece title" size="5"></select>
             </fieldset>
             <div class="feedback-box" id="feedback-box" role="status" aria-live="polite" hidden></div>
             <button class="submit-button" id="submit-answer" type="button" disabled>Submit answer <span aria-hidden="true">→</span></button>
@@ -143,7 +145,7 @@
         </div>
       </section>
     </main>
-    <footer class="site-footer"><span>AZERBAIJANI CLASSICAL MUSIC QUIZ</span><span>MADE FOR THE LOVE OF LISTENING <b>✦</b></span></footer>
+    <footer class="site-footer"><span>AZERBAIJANI CLASSICAL MUSIC QUIZ</span><span>Created by Yasmin Gurbanova • CRN 10842</span><span>MADE FOR THE LOVE OF LISTENING <b>✦</b></span></footer>
   </div>
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="script.js"></script>

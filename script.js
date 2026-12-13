@@ -1,39 +1,41 @@
 "use strict";
 
 const tracks = [
-  { composer: "Üzeyir Hacıbəyli", title: "“Leyli və Məcnun” operasından Müqəddimə", videoId: "b_yXEA3RKVA" },
-  { composer: "Üzeyir Hacıbəyli", title: "“Arşın mal alan” operettasına Uvertüra", videoId: "JbZVaH-u67E" },
-  { composer: "Üzeyir Hacıbəyli", title: "“Koroğlu” operasına Uvertüra", videoId: "0jRenI3B2vQ" },
-  { composer: "Üzeyir Hacıbəyli", title: "“Koroğlu” operasından Çənlibel xoru", videoId: "cUNtUBkDV-A" },
-  { composer: "Üzeyir Hacıbəyli", title: "“Sənsiz” romans-qəzəli", videoId: "UMxE0nwS4QA" },
-  { composer: "Müslüm Maqomayev", title: "Radio marşı", videoId: "ETwGTmIu8yg" },
-  { composer: "Müslüm Maqomayev", title: "“Şah İsmayıl” operasına Uvertüra", videoId: "uTo79GgPXYE" },
-  { composer: "Asəf Zeynallı", title: "“Muğamsayağı”", videoId: "aq2ZXn6RbAo" },
-  { composer: "Asəf Zeynallı", title: "“Ölkəm” romansı", videoId: "0ODzI2rouEI" },
-  { composer: "Niyazi", title: "“Rast” simfonik muğamı", videoId: "_VdXhOp6r6o" },
-  { composer: "Qara Qarayev", title: "“Leyli və Məcnun” simfonik poeması", videoId: "F8aAKMBSa5Q" },
-  { composer: "Qara Qarayev", title: "“Yeddi gözəl” baletindən Vals", videoId: "-w3SdpeSP9g" },
-  { composer: "Qara Qarayev", title: "“Yeddi gözəl” baletindən Gözəllər gözəlinin rəqsi", videoId: "9JIPbTuCQK8" },
-  { composer: "Qara Qarayev", title: "“İldırımlı yollarla” baletindən Ehtiraslı qızın rəqsi", videoId: "jl-owo1bi4k" },
-  { composer: "Soltan Hacıbəyov", title: "“Karvan” simfonik lövhəsi", videoId: "u8w9lItR05U" },
-  { composer: "Fikrət Əmirov", title: "“Nizami” simfoniyası", videoId: "49uzheWq2Lw" },
-  { composer: "Fikrət Əmirov", title: "“Min bir gecə” baletindən Bağdad bazarı", videoId: "5ilm6yahUfo" },
-  { composer: "Fikrət Əmirov", title: "“Azərbaycan kapriççiosu”", videoId: "HBv7DWzbMJc" },
-  { composer: "Fikrət Əmirov", title: "“Kürd Ovşarı” simfonik muğamı", videoId: "ubIs9_o6yrU" },
-  { composer: "Hacı Xanməmmədov", title: "Kamança və orkestr üçün Konsert No.2", videoId: "xglo13jg8Ig" },
-  { composer: "Arif Məlikov", title: "“Məhəbbət əfsanəsi” baletindən Türk qızlarının rəqsi", videoId: "Ji9B4lnp8LQ" },
-  { composer: "Xəyyam Mirzəzadə", title: "“Gəzinti”", videoId: "hCgkKlK2kH8" },
-  { composer: "Aqşin Əlizadə", title: "“Cəngi”", videoId: "2SJDAjhzAJ8" },
-  { composer: "Fərəc Qarayev", title: "“Qobustan kölgələri” baletindən giriş", videoId: "xiV1r14cJ5Y" },
-  { composer: "Cavanşir Quliyev", title: "Zurna və orkestr üçün Uvertüra", videoId: "zMc9uawLc5A" }
+  { composer: "Üzeyir Hacıbəyli", title: "“Leyli və Məcnun” operasından Müqəddimə", videoId: "b_yXEA3RKVA", startTime: 0 },
+  { composer: "Üzeyir Hacıbəyli", title: "“Arşın mal alan” operettasına Uvertüra", videoId: "JbZVaH-u67E", startTime: 0 },
+  { composer: "Üzeyir Hacıbəyli", title: "“Koroğlu” operasına Uvertüra", videoId: "0jRenI3B2vQ", startTime: 0 },
+  { composer: "Üzeyir Hacıbəyli", title: "“Koroğlu” operasından Çənlibel xoru", videoId: "cUNtUBkDV-A", startTime: 0 },
+  { composer: "Üzeyir Hacıbəyli", title: "“Sənsiz” romans-qəzəli", videoId: "UMxE0nwS4QA", startTime: 0 },
+  { composer: "Müslüm Maqomayev", title: "Radio marşı", videoId: "ETwGTmIu8yg", startTime: 0 },
+  { composer: "Müslüm Maqomayev", title: "“Şah İsmayıl” operasına Uvertüra", videoId: "uTo79GgPXYE", startTime: 0 },
+  { composer: "Asəf Zeynallı", title: "“Muğamsayağı”", videoId: "aq2ZXn6RbAo", startTime: 0 },
+  { composer: "Asəf Zeynallı", title: "“Ölkəm” romansı", videoId: "0ODzI2rouEI", startTime: 0 },
+  { composer: "Niyazi", title: "“Rast” simfonik muğamı", videoId: "_VdXhOp6r6o", startTime: 0 },
+  { composer: "Qara Qarayev", title: "“Leyli və Məcnun” simfonik poeması", videoId: "F8aAKMBSa5Q", startTime: 0 },
+  { composer: "Qara Qarayev", title: "“Yeddi gözəl” baletindən Vals", videoId: "-w3SdpeSP9g", startTime: 0 },
+  { composer: "Qara Qarayev", title: "“Yeddi gözəl” baletindən Gözəllər gözəlinin rəqsi", videoId: "9JIPbTuCQK8", startTime: 0 },
+  { composer: "Qara Qarayev", title: "“İldırımlı yollarla” baletindən Ehtiraslı qızın rəqsi", videoId: "jl-owo1bi4k", startTime: 0 },
+  { composer: "Soltan Hacıbəyov", title: "“Karvan” simfonik lövhəsi", videoId: "u8w9lItR05U", startTime: 0 },
+  { composer: "Fikrət Əmirov", title: "“Nizami” simfoniyası", videoId: "49uzheWq2Lw", startTime: 0 },
+  { composer: "Fikrət Əmirov", title: "“Min bir gecə” baletindən Bağdad bazarı", videoId: "5ilm6yahUfo", startTime: 0 },
+  { composer: "Fikrət Əmirov", title: "“Azərbaycan kapriççiosu”", videoId: "HBv7DWzbMJc", startTime: 0 },
+  { composer: "Fikrət Əmirov", title: "“Kürd Ovşarı” simfonik muğamı", videoId: "ubIs9_o6yrU", startTime: 20 },
+  { composer: "Hacı Xanməmmədov", title: "Kamança və orkestr üçün Konsert No.2", videoId: "xglo13jg8Ig", startTime: 0 },
+  { composer: "Arif Məlikov", title: "“Məhəbbət əfsanəsi” baletindən Türk qızlarının rəqsi", videoId: "Ji9B4lnp8LQ", startTime: 0 },
+  { composer: "Xəyyam Mirzəzadə", title: "“Gəzinti”", videoId: "hCgkKlK2kH8", startTime: 0 },
+  { composer: "Aqşin Əlizadə", title: "“Cəngi”", videoId: "2SJDAjhzAJ8", startTime: 0 },
+  { composer: "Fərəc Qarayev", title: "“Qobustan kölgələri” baletindən giriş", videoId: "xiV1r14cJ5Y", startTime: 0 },
+  { composer: "Cavanşir Quliyev", title: "Zurna və orkestr üçün Uvertüra", videoId: "zMc9uawLc5A", startTime: 0 }
 ];
 
-const composerNames = [...new Set(tracks.map((track) => track.composer))];
+const composerNames = [...new Set(tracks.map((track) => track.composer))].sort((a, b) => a.localeCompare(b, "az"));
 const homeScreen = document.querySelector("#home-screen");
 const quizScreen = document.querySelector("#quiz-screen");
 const resultsScreen = document.querySelector("#results-screen");
 const composerSelect = document.querySelector("#composer-select");
-const titleOptions = document.querySelector("#title-options");
+const composerSearch = document.querySelector("#composer-search");
+const titleSelect = document.querySelector("#title-select");
+const titleSearch = document.querySelector("#title-search");
 const submitButton = document.querySelector("#submit-answer");
 const nextButton = document.querySelector("#next-question");
 const feedbackBox = document.querySelector("#feedback-box");
@@ -49,7 +51,6 @@ let sessionResults = [];
 let currentIndex = 0;
 let currentTrack = null;
 let selectedTitle = "";
-let selectedTitleButton = null;
 let playing = false;
 let answered = false;
 let sessionMode = "quick";
@@ -119,12 +120,15 @@ function onPlayerError() {
 
 function onPlayerStateChange(event) {
   playing = event.data === YT.PlayerState.PLAYING;
+  if (playing && currentTrack && player.getCurrentTime() < currentTrack.startTime) {
+    player.seekTo(currentTrack.startTime, true);
+  }
   document.querySelector("#play-icon").textContent = playing ? "Ⅱ" : "▶";
   document.querySelector("#play-button").setAttribute("aria-label", playing ? "Pause audio" : "Play audio");
   document.querySelector("#equalizer").classList.toggle("playing", playing);
   if (event.data === YT.PlayerState.ENDED) {
     playing = false;
-    updatePlaybackUI(180);
+    updatePlaybackUI(Math.max(0, player.getCurrentTime() - (currentTrack ? currentTrack.startTime : 0)));
   }
 }
 
@@ -133,30 +137,50 @@ function startPlaybackTimer() {
   playbackTimer = window.setInterval(() => {
     if (!playerReady || !player || typeof player.getCurrentTime !== "function") return;
     let seconds = Math.max(0, player.getCurrentTime() || 0);
-    if (seconds >= 180) {
+    if (currentTrack && seconds < currentTrack.startTime && playing) {
+      player.seekTo(currentTrack.startTime, true);
+      seconds = currentTrack.startTime;
+    }
+    if (playing && currentTrack && seconds >= currentTrack.startTime + 180) {
       player.pauseVideo();
-      if (seconds > 180) player.seekTo(180, true);
-      seconds = 180;
+      player.seekTo(currentTrack.startTime + 180, true);
+      seconds = currentTrack.startTime + 180;
       playing = false;
     }
-    updatePlaybackUI(seconds);
+    updatePlaybackUI(currentTrack ? seconds - currentTrack.startTime : 0);
   }, 250);
 }
 
 function updatePlaybackUI(seconds) {
-  const time = Math.min(180, Math.floor(seconds));
+  const time = Math.max(0, Math.min(180, Math.floor(seconds)));
   progressInput.value = String(time);
   const percent = (time / 180) * 100;
   progressInput.style.background = `linear-gradient(to right, #f59e0b 0%, #f59e0b ${percent}%, rgba(255,255,255,.12) ${percent}%, rgba(255,255,255,.12) 100%)`;
-  document.querySelector("#current-time").textContent = `${String(Math.floor(time / 60)).padStart(2, "0")}:${String(time % 60).padStart(2, "0")}`;
+  document.querySelector("#current-time").textContent = formatTime(time);
 }
 
 function cueCurrentTrack() {
   if (!playerReady || !currentTrack) return;
   player.pauseVideo();
-  player.cueVideoById({ videoId: currentTrack.videoId, startSeconds: 0 });
+  player.cueVideoById({ videoId: currentTrack.videoId, startSeconds: currentTrack.startTime });
   playing = false;
   updatePlaybackUI(0);
+}
+
+function populateAnswerSelects() {
+  composerSelect.replaceChildren(new Option("Select a composer…", ""));
+  composerNames.forEach((composer) => composerSelect.add(new Option(composer, composer)));
+  titleSelect.replaceChildren(new Option("Select a piece title…", ""));
+  [...tracks]
+    .sort((a, b) => a.title.localeCompare(b.title, "az"))
+    .forEach((track) => titleSelect.add(new Option(track.title, track.title)));
+}
+
+function filterOptions(select, searchTerm) {
+  const query = searchTerm.trim().toLocaleLowerCase();
+  [...select.options].forEach((option, index) => {
+    option.hidden = index !== 0 && !option.textContent.toLocaleLowerCase().includes(query);
+  });
 }
 
 function startSession(mode, missedOnly) {
@@ -180,13 +204,19 @@ function renderQuestion() {
     return;
   }
   selectedTitle = "";
-  selectedTitleButton = null;
   answered = false;
   document.querySelector("#composer-field").classList.remove("is-correct", "is-incorrect");
-  composerSelect.value = "";
+  document.querySelector("#title-field").classList.remove("is-correct", "is-incorrect");
+  composerSearch.value = "";
+  titleSearch.value = "";
+  filterOptions(composerSelect, "");
+  filterOptions(titleSelect, "");
+  composerSelect.selectedIndex = 0;
+  titleSelect.selectedIndex = 0;
   composerSelect.disabled = false;
-  composerSelect.replaceChildren(new Option("Select a composer", ""));
-  composerNames.forEach((composer) => composerSelect.add(new Option(composer, composer)));
+  titleSelect.disabled = false;
+  composerSearch.disabled = false;
+  titleSearch.disabled = false;
   feedbackBox.hidden = true;
   feedbackBox.className = "feedback-box";
   nextButton.hidden = true;
@@ -199,36 +229,14 @@ function renderQuestion() {
   document.querySelector("#mystery-overlay").classList.remove("revealed");
   document.querySelector("#listening-label").textContent = "MYSTERY TRACK";
   playerHint.textContent = "Audio is limited to the first three minutes.";
-  renderTitleChoices(currentTrack);
+  document.querySelector("#duration-time").textContent = "03:00";
+  document.querySelector("#restart-button").setAttribute("aria-label", `Restart from ${formatTime(currentTrack.startTime)}`);
   if (playerReady) cueCurrentTrack();
 }
 
-function renderTitleChoices(track) {
-  const distractors = shuffle(tracks.filter((candidate) => candidate.title !== track.title)).slice(0, 3);
-  const options = shuffle([track, ...distractors]);
-  titleOptions.replaceChildren();
-  options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "title-option";
-    button.textContent = option.title;
-    button.dataset.title = option.title;
-    button.setAttribute("aria-pressed", "false");
-    button.addEventListener("click", () => {
-      if (answered) return;
-      if (selectedTitleButton) {
-        selectedTitleButton.classList.remove("selected");
-        selectedTitleButton.setAttribute("aria-pressed", "false");
-      }
-      selectedTitle = option.title;
-      selectedTitleButton = button;
-      button.classList.add("selected");
-      button.setAttribute("aria-pressed", "true");
-      submitButton.disabled = !composerSelect.value;
-    });
-    button.setAttribute("aria-label", `Option ${index + 1}: ${option.title}`);
-    titleOptions.append(button);
-  });
+function formatTime(seconds) {
+  const time = Math.max(0, Math.floor(seconds));
+  return `${String(Math.floor(time / 60)).padStart(2, "0")}:${String(time % 60).padStart(2, "0")}`;
 }
 
 function submitAnswer() {
@@ -247,14 +255,11 @@ function submitAnswer() {
   };
   sessionResults.push(result);
   document.querySelector("#composer-field").classList.add(composerCorrect ? "is-correct" : "is-incorrect");
+  document.querySelector("#title-field").classList.add(titleCorrect ? "is-correct" : "is-incorrect");
   composerSelect.disabled = true;
-  [...titleOptions.children].forEach((button) => {
-    const isCorrect = button.dataset.title === currentTrack.title;
-    button.disabled = true;
-    if (isCorrect) button.classList.add("correct");
-    else if (button === selectedTitleButton && !titleCorrect) button.classList.add("incorrect");
-    button.classList.remove("selected");
-  });
+  titleSelect.disabled = true;
+  composerSearch.disabled = true;
+  titleSearch.disabled = true;
   document.querySelector("#mystery-overlay").classList.add("revealed");
   document.querySelector("#listening-label").textContent = "ANSWER REVEALED";
   document.querySelector("#score-value").textContent = String(sessionResults.reduce((total, item) => total + item.points, 0));
@@ -314,20 +319,31 @@ function togglePlayback() {
     return;
   }
   const time = player.getCurrentTime() || 0;
-  if (time >= 180 || state === YT.PlayerState.ENDED) player.seekTo(0, true);
+  if (time < currentTrack.startTime || time >= currentTrack.startTime + 180 || state === YT.PlayerState.ENDED) {
+    player.seekTo(currentTrack.startTime, true);
+  }
   player.playVideo();
 }
 
-function seekTo(seconds) {
-  const boundedTime = Math.max(0, Math.min(180, Math.floor(seconds)));
+function seekTo(elapsedSeconds) {
+  const boundedTime = Math.max(0, Math.min(180, Math.floor(elapsedSeconds)));
   if (playerReady && currentTrack) {
-    player.seekTo(boundedTime, true);
+    player.seekTo(currentTrack.startTime + boundedTime, true);
     updatePlaybackUI(boundedTime);
   }
 }
 
+populateAnswerSelects();
+composerSearch.addEventListener("input", () => filterOptions(composerSelect, composerSearch.value));
+titleSearch.addEventListener("input", () => filterOptions(titleSelect, titleSearch.value));
 composerSelect.addEventListener("change", () => {
   if (!answered) submitButton.disabled = !composerSelect.value || !selectedTitle;
+});
+titleSelect.addEventListener("change", () => {
+  if (!answered) {
+    selectedTitle = titleSelect.value;
+    submitButton.disabled = !composerSelect.value || !selectedTitle;
+  }
 });
 submitButton.addEventListener("click", submitAnswer);
 nextButton.addEventListener("click", () => {
@@ -348,11 +364,14 @@ document.querySelector("#restart-button").addEventListener("click", () => {
     playerHint.textContent = "Preparing audio…";
     return;
   }
-  player.seekTo(0, true);
+  player.seekTo(currentTrack.startTime, true);
   player.playVideo();
 });
 document.querySelector("#skip-button").addEventListener("click", () => {
-  if (playerReady && currentTrack) seekTo((player.getCurrentTime() || 0) + 15);
+  if (playerReady && currentTrack) {
+    const elapsed = (player.getCurrentTime() || currentTrack.startTime) - currentTrack.startTime;
+    seekTo(elapsed + 15);
+  }
 });
 progressInput.addEventListener("input", () => seekTo(Number(progressInput.value)));
 if ("ResizeObserver" in window) {
